@@ -92,4 +92,18 @@
   form {
     justify-content: flex-end;
   }
+
+  @media (width <= 767px) {
+    form {
+      gap: 0.25rem;
+      justify-content: flex-start;
+    }
+
+    button,
+    form :global(button[role="combobox"]),
+    form :global(select) {
+      padding: 0.45em 0.55em;
+      font-size: 0.875em;
+    }
+  }
 </style>
