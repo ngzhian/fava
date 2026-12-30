@@ -146,19 +146,39 @@
 
 <style>
   .header {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: space-between;
     padding: 0.5rem;
     background-color: var(--summary-background);
 
     button:first-child {
-      width: 90%;
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     button:nth-child(2) {
-      float: right;
+      flex-shrink: 0;
     }
 
     &.selected {
       background-color: var(--summary-background-darker);
+    }
+  }
+
+  form input {
+    max-width: 100%;
+  }
+
+  @media (width <= 767px) {
+    form > :global(span),
+    form input {
+      flex: 1 1 100%;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
     }
   }
 </style>

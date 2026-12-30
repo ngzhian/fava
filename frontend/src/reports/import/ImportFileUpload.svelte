@@ -35,3 +35,21 @@
   <input bind:this={input} multiple type="file" />
   <button type="submit">{_("Upload")}</button>
 </form>
+
+<style>
+  form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  h2 {
+    width: 100%;
+    margin-bottom: 0.25rem;
+  }
+
+  input[type="file"] {
+    max-width: 100%;
+  }
+</style>

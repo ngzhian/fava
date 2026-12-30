@@ -7,6 +7,7 @@
   import { url_for } from "../../helpers.ts";
   import { _ } from "../../i18n.ts";
   import { is_non_empty } from "../../lib/array.ts";
+  import { basename } from "../../lib/paths.ts";
   import { log_error } from "../../log.ts";
   import { notify, notify_err } from "../../notifications.ts";
   import { loading_state, router } from "../../router.ts";
@@ -213,8 +214,23 @@
       <ImportFileUpload />
     </div>
     {#if selected}
-      <div>
-        <DocumentPreview filename={selected} />
+      <div class="preview-pane">
+        <div class="preview-header">
+          <span class="preview-name" title={selected}>
+            {basename(selected)}
+          </span>
+          <button
+            type="button"
+            onclick={() => {
+              selected = undefined;
+            }}
+          >
+            {_("Close")}
+          </button>
+        </div>
+        <div class="preview-body">
+          <DocumentPreview filename={selected} />
+        </div>
       </div>
     {/if}
   </div>
@@ -233,5 +249,55 @@
 
   .filelist {
     padding: 1rem;
+  }
+
+  .preview-header {
+    display: none;
+  }
+
+  .preview-body {
+    width: 100%;
+    height: 100%;
+  }
+
+  @media (width <= 767px) {
+    .fixed-fullsize-container {
+      flex-direction: column;
+
+      > * {
+        flex: 1 1 auto;
+      }
+    }
+
+    .preview-pane {
+      display: flex;
+      flex-direction: column;
+      min-height: 45vh;
+      border-top: thin solid var(--sidebar-border);
+    }
+
+    .preview-header {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.4rem 0.75rem;
+      background: var(--sidebar-background);
+      border-bottom: thin solid var(--sidebar-border);
+    }
+
+    .preview-name {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .preview-body {
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+    }
   }
 </style>
