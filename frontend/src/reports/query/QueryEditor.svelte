@@ -53,8 +53,9 @@
   }
 
   div {
-    flex-grow: 1;
-    width: 100%;
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
     height: auto;
     margin-right: 0.5em;
     font-size: 16px;
@@ -63,5 +64,23 @@
 
   form :global(.cm-editor) {
     width: 100%;
+  }
+
+  @media (width <= 767px) {
+    form {
+      flex-direction: column;
+      gap: 0.5em;
+      align-items: stretch;
+    }
+
+    div {
+      flex: auto;
+      width: 100%;
+      margin-right: 0;
+    }
+
+    button {
+      align-self: flex-end;
+    }
   }
 </style>

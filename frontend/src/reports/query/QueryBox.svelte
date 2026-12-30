@@ -95,4 +95,16 @@
   pre {
     margin: 0;
   }
+
+  @media (width <= 767px) {
+    summary {
+      flex-wrap: wrap;
+    }
+
+    summary > :global(pre) {
+      min-width: 0;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+  }
 </style>
