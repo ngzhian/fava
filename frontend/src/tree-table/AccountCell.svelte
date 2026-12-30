@@ -93,4 +93,14 @@
   :global(ol ol ol ol ol ol ol ol ol) span {
     --account-indent: 8em;
   }
+
+  @media (width <= 767px) {
+    span {
+      min-width: calc(11em - var(--account-indent, 0em));
+    }
+
+    a {
+      overflow-wrap: break-word;
+    }
+  }
 </style>

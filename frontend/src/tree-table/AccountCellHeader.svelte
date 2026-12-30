@@ -54,4 +54,10 @@
     color: inherit;
     opacity: 0.5;
   }
+
+  @media (width <= 767px) {
+    span {
+      min-width: 11em;
+    }
+  }
 </style>

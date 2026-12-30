@@ -5,6 +5,8 @@
  */
 
 .flex-table.tree {
+  overflow-x: auto;
+
   p {
     position: relative;
 
@@ -101,5 +103,19 @@
     ol > li:first-child > p > span:first-child::before {
       top: 0;
     }
+  }
+}
+
+@media (width <= 767px) {
+  .flex-table.tree {
+    font-size: 0.875em;
+  }
+
+  .flex-table.tree p .num {
+    width: 6.5em;
+  }
+
+  .flex-table.tree p .other {
+    width: 8.5em;
   }
 }
