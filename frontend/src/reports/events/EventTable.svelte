@@ -19,20 +19,40 @@
   let sorted_events = $derived(sorter.sort(events));
 </script>
 
-<table>
-  <thead>
-    <tr>
-      {#each columns as column (column)}
-        <SortHeader bind:sorter {column} />
-      {/each}
-    </tr>
-  </thead>
-  <tbody>
-    {#each sorted_events as event (event)}
+<div class="table-wrapper">
+  <table>
+    <thead>
       <tr>
-        <td>{event.date}</td>
-        <td>{event.description}</td>
+        {#each columns as column (column)}
+          <SortHeader bind:sorter {column} />
+        {/each}
       </tr>
-    {/each}
-  </tbody>
-</table>
+    </thead>
+    <tbody>
+      {#each sorted_events as event (event)}
+        <tr>
+          <td>{event.date}</td>
+          <td>{event.description}</td>
+        </tr>
+      {/each}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .table-wrapper {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  @media (width <= 767px) {
+    table {
+      width: 100%;
+    }
+
+    td:nth-child(2) {
+      overflow-wrap: break-word;
+      white-space: normal;
+    }
+  }
+</style>

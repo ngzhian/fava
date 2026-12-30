@@ -52,3 +52,32 @@
   <h3>{_("Entries per Type")}</h3>
   <EntriesByType {entries_by_type} />
 </div>
+
+<style>
+  @media (width <= 767px) {
+    .left {
+      float: none;
+      max-width: 100%;
+      margin-right: 0;
+      margin-bottom: 1.5rem;
+    }
+
+    h3 {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    h3 .right {
+      float: none;
+      margin-left: auto;
+    }
+
+    .left > :global(table) {
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+  }
+</style>

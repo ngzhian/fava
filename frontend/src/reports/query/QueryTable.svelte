@@ -43,75 +43,105 @@
   let sorted_rows = $derived(sorter.sort(filtered_rows));
 </script>
 
-<table>
-  <thead>
-    <tr>
-      {#each table.columns as column (column.name)}
-        <SortHeader bind:sorter {column} />
-      {/each}
-    </tr>
-  </thead>
-  <tbody>
-    {#each sorted_rows as row (row)}
+<div class="table-wrapper">
+  <table>
+    <thead>
       <tr>
-        {#each row as value, index (index)}
-          {#if value == null}
-            <td>&nbsp;</td>
-          {:else if typeof value === "boolean"}
-            <td>
-              {value.toString().toUpperCase()}
-            </td>
-          {:else if typeof value === "number"}
-            <td class="num">
-              {table.columns[index]?.dtype === "int"
-                ? value.toString()
-                : $num(value)}
-            </td>
-          {:else if typeof value === "string"}
-            <td>
-              {#if $accounts_set.has(value)}
-                <a href={$url_for_account(value)}>{value}</a>
-                <AccountIndicator account={value} small />
-              {:else if value.length === 32 && /[a-z0-9]/.test(value)}
-                <a href={`#context-${value}`}>{value}</a>
-              {:else}
-                {value}
-              {/if}
-            </td>
-          {:else if Array.isArray(value)}
-            <td>
-              {value.join(",")}
-            </td>
-          {:else if value instanceof Date}
-            <td>
-              {day(value)}
-            </td>
-          {:else if value instanceof Amount}
-            <td class="num" title={$currency_name(value.currency)}>
-              {value.str($ctx)}
-            </td>
-          {:else if value instanceof Position}
-            <td class="num">
-              <span title={$currency_name(value.units.currency)}>
-                {value.units.str($ctx)}
-              </span>
-              {#if value.cost}
-                &lbrace;<span title={$currency_name(value.cost.currency)}>
-                  {value.cost.str($ctx)}
-                </span>&rbrace;{/if}
-            </td>
-          {:else if value instanceof Inventory}
-            <td class="num">
-              {#each Object.entries(value.value) as [currency, number] (currency)}
-                <span title={$currency_name(currency)}>
-                  {$ctx.amount(number, currency)}
-                </span>
-                <br />
-              {/each}
-            </td>
-          {/if}
+        {#each table.columns as column (column.name)}
+          <SortHeader bind:sorter {column} />
         {/each}
       </tr>
-    {/each}
-  </tbody>
-</table>
+    </thead>
+    <tbody>
+      {#each sorted_rows as row (row)}
+        <tr>
+          {#each row as value, index (index)}
+            {#if value == null}
+              <td>&nbsp;</td>
+            {:else if typeof value === "boolean"}
+              <td>
+                {value.toString().toUpperCase()}
+              </td>
+            {:else if typeof value === "number"}
+              <td class="num">
+                {table.columns[index]?.dtype === "int"
+                  ? value.toString()
+                  : $num(value)}
+              </td>
+            {:else if typeof value === "string"}
+              {#if $accounts_set.has(value)}
+                <td class="account">
+                  <a href={$url_for_account(value)}>
+                    {#each value.split(":") as part, i (i)}{#if i > 0}:<wbr
+                        />{/if}{part}{/each}
+                  </a>
+                  <AccountIndicator account={value} small />
+                </td>
+              {:else}
+                <td>
+                  {#if value.length === 32 && /[a-z0-9]/.test(value)}
+                    <a href={`#context-${value}`}>{value}</a>
+                  {:else}
+                    {value}
+                  {/if}
+                </td>
+              {/if}
+            {:else if Array.isArray(value)}
+              <td>
+                {value.join(",")}
+              </td>
+            {:else if value instanceof Date}
+              <td>
+                {day(value)}
+              </td>
+            {:else if value instanceof Amount}
+              <td class="num" title={$currency_name(value.currency)}>
+                {value.str($ctx)}
+              </td>
+            {:else if value instanceof Position}
+              <td class="num">
+                <span title={$currency_name(value.units.currency)}>
+                  {value.units.str($ctx)}
+                </span>
+                {#if value.cost}
+                  &lbrace;<span title={$currency_name(value.cost.currency)}>
+                    {value.cost.str($ctx)}
+                  </span>&rbrace;{/if}
+              </td>
+            {:else if value instanceof Inventory}
+              <td class="num">
+                {#each Object.entries(value.value) as [currency, number] (currency)}
+                  <span title={$currency_name(currency)}>
+                    {$ctx.amount(number, currency)}
+                  </span>
+                  <br />
+                {/each}
+              </td>
+            {/if}
+          {/each}
+        </tr>
+      {/each}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .table-wrapper {
+    max-width: 100%;
+    margin-bottom: 1rem;
+    overflow-x: auto;
+  }
+
+  table {
+    margin-bottom: 0;
+  }
+
+  @media (width <= 767px) {
+    td.account {
+      min-width: 9rem;
+      max-width: 13rem;
+      overflow-wrap: break-word;
+      white-space: normal;
+    }
+  }
+</style>

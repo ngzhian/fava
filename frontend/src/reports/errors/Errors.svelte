@@ -8,6 +8,11 @@
 
   let account_re = $derived(new RegExp(`(${$accounts.join("|")})`));
 
+  /** Split a file path after directory separators so long paths wrap cleanly. */
+  function split_path(path: string): string[] {
+    return path.split(/(?<=[/\\])/);
+  }
+
   /** Split and extract account names to replace them with links to the account page. */
   function extract_accounts(msg: string): ["text" | "account", string][] {
     return msg
@@ -29,52 +34,97 @@
 </script>
 
 {#if $errors.length}
-  <table>
-    <thead>
-      <tr>
-        {#each columns as column (column)}
-          <SortHeader bind:sorter {column} />
-        {/each}
-      </tr>
-    </thead>
-    <tbody>
-      <!-- eslint-disable-next-line svelte/require-each-key There could be duplicate errors -->
-      {#each sorted_errors as { message, source }}
+  <div class="table-wrapper">
+    <table>
+      <thead>
         <tr>
-          {#if source}
-            {const url = $derived(
-              $url_for_source(source.filename, source.lineno.toString()),
-            )}
-            {const title = $derived(
-              format(_("Show source %(file)s:%(lineno)s"), {
-                file: source.filename,
-                lineno: source.lineno.toString(),
-              }),
-            )}
-            <td>{source.filename}</td>
-            <td class="num">
-              <a class="source" href={url} {title}>{source.lineno}</a>
-            </td>
-          {:else}
-            <td></td>
-            <td class="num"></td>
-          {/if}
-          <td class="pre">
-            <!-- eslint-disable-next-line svelte/require-each-key The same account might occur multiple times -->
-            {#each extract_accounts(message) as [type, text]}
-              {#if type === "text"}
-                {text}
-              {:else}
-                <a href={$url_for_account(text)}>{text}</a>
-              {/if}
-            {/each}
-          </td>
+          {#each columns as column (column)}
+            <SortHeader bind:sorter {column} />
+          {/each}
         </tr>
-      {/each}
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        <!-- eslint-disable-next-line svelte/require-each-key There could be duplicate errors -->
+        {#each sorted_errors as { message, source }}
+          <tr>
+            {#if source}
+              {const url = $derived(
+                $url_for_source(source.filename, source.lineno.toString()),
+              )}
+              {const title = $derived(
+                format(_("Show source %(file)s:%(lineno)s"), {
+                  file: source.filename,
+                  lineno: source.lineno.toString(),
+                }),
+              )}
+              <td>
+                {#each split_path(source.filename) as part, i (i)}{#if i > 0}<wbr
+                    />{/if}{part}{/each}
+              </td>
+              <td class="num">
+                <a class="source" href={url} {title}>{source.lineno}</a>
+              </td>
+            {:else}
+              <td></td>
+              <td class="num"></td>
+            {/if}
+            <td class="pre">
+              <!-- eslint-disable-next-line svelte/require-each-key The same account might occur multiple times -->
+              {#each extract_accounts(message) as [type, text]}
+                {#if type === "text"}
+                  {text}
+                {:else}
+                  <a href={$url_for_account(text)}>{text}</a>
+                {/if}
+              {/each}
+            </td>
+          </tr>
+        {/each}
+      </tbody>
+    </table>
+  </div>
 {:else}
   <p>
     {_("No errors.")}
   </p>
 {/if}
+
+<style>
+  .table-wrapper {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  @media (width <= 767px) {
+    table {
+      width: 100%;
+      table-layout: fixed;
+    }
+
+    table :global(th:nth-child(1)) {
+      width: 38%;
+    }
+
+    table :global(th:nth-child(2)) {
+      width: 3.5rem;
+    }
+
+    table :global(th:nth-child(3)) {
+      width: auto;
+    }
+
+    td:first-child {
+      overflow-wrap: break-word;
+      white-space: normal;
+    }
+
+    td.num {
+      width: auto;
+    }
+
+    td.pre {
+      overflow-wrap: break-word;
+      white-space: pre-wrap;
+    }
+  }
+</style>
