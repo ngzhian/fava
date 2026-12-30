@@ -65,4 +65,19 @@
       }
     }
   }
+
+  @media (width <= 767px) {
+    nav {
+      float: none;
+      padding: 0.75rem 1rem;
+      margin: 0 0 1rem;
+    }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1rem;
+      margin-bottom: 0;
+    }
+  }
 </style>
