@@ -9,39 +9,45 @@
   import { has_changes } from "./page-title.ts";
 
   let other_ledgers = $derived($ledger_data.other_ledgers);
-  let has_dropdown = $derived(other_ledgers.length);
+  let dropdown = $derived(other_ledgers.length);
 </script>
 
 <header>
-  <HeaderIcon />
-  <h1>
-    <span class={{ dropdown: has_dropdown }}>{$ledger_title}</span><PageTitle />
-    {#if has_dropdown}
-      <div class="beancount-files">
-        <ul>
-          {#each other_ledgers as [name, url] (url)}
-            <li>
-              <a href={url}>{name}</a>
-            </li>
-          {/each}
-        </ul>
-      </div>
-    {/if}
-  </h1>
-  <button
-    type="button"
-    hidden={!$has_changes}
-    class="reload-page"
-    {@attach keyboard_shortcut("r")}
-    onclick={router.reload}
-  >
-    &#8635;
-  </button>
+  <div class="title-row">
+    <HeaderIcon />
+    <h1>
+      <span class={{ dropdown }}>{$ledger_title}</span><PageTitle />
+      {#if dropdown}
+        <div class="beancount-files">
+          <ul>
+            {#each other_ledgers as [name, url] (url)}
+              <li>
+                <a href={url}>{name}</a>
+              </li>
+            {/each}
+          </ul>
+        </div>
+      {/if}
+    </h1>
+    <button
+      type="button"
+      hidden={!$has_changes}
+      class="reload-page"
+      {@attach keyboard_shortcut("r")}
+      onclick={router.reload}
+    >
+      &#8635;
+    </button>
+  </div>
   <span class="spacer"></span>
   <FilterForm />
 </header>
 
 <style>
+  .title-row {
+    display: contents;
+  }
+
   .reload-page {
     color: var(--dark-gray);
     background-color: var(--warning);
@@ -97,5 +103,32 @@
   .beancount-files a:hover {
     color: var(--background);
     background-color: var(--link-color);
+  }
+
+  @media (width <= 767px) {
+    .title-row {
+      display: flex;
+      gap: 0.4em;
+      align-items: center;
+      width: 100%;
+      min-width: 0;
+      min-height: 32px;
+      padding-left: calc(2 * var(--mobile-button-size, 36px) + 4px);
+    }
+
+    .title-row > :global(svg) {
+      flex-shrink: 0;
+    }
+
+    h1 {
+      min-width: 0;
+      padding: 0.15rem 0;
+      font-size: 15px;
+      line-height: 1.3;
+    }
+
+    .spacer {
+      display: none;
+    }
   }
 </style>

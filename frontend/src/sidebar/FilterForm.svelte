@@ -96,6 +96,38 @@
     }
   }
 
+  @media (width <= 767px) {
+    div {
+      --input-padding: 6px 24px 6px 8px;
+
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem;
+      width: 100%;
+    }
+
+    div > :global(span) {
+      width: 100%;
+      min-width: 0;
+      max-width: none;
+    }
+
+    /* Targets the Account filter input; keep in sync if filter order changes. */
+    div > :global(span:nth-child(2)) {
+      --autocomplete-list-left: auto;
+      --autocomplete-list-right: 0;
+    }
+
+    div > :global(span:last-child) {
+      grid-column: 1 / -1;
+    }
+
+    div :global(input.content-sized) {
+      width: 100%;
+      min-width: 0;
+    }
+  }
+
   @media print {
     div {
       --input-padding: 8px 10px;

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { _ } from "../i18n.ts";
   import { current_url } from "../reports/report-url.ts";
   import AsideContents from "./AsideContents.svelte";
 
@@ -18,7 +19,9 @@
   <div class="overlay" onclick={toggle} aria-hidden="true"></div>
 {/if}
 <div class={["aside-buttons", active && "active"]}>
-  <button type="button" onclick={toggle}>☰</button>
+  <button type="button" aria-label={_("Toggle navigation")} onclick={toggle}>
+    ☰
+  </button>
   <a class="button" href="#add-transaction">+</a>
 </div>
 <aside class={{ active }}>
@@ -74,7 +77,7 @@
       left: 0;
       z-index: var(--z-index-floating-ui);
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
       transition: var(--transitions);
     }
 
@@ -83,8 +86,13 @@
     }
 
     .aside-buttons > * {
-      width: 42px;
-      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--mobile-button-size, 36px);
+      height: var(--mobile-button-size, 36px);
+      padding: 0;
+      line-height: 1;
       color: var(--mobile-button-text);
       text-align: center;
       background-color: var(--sidebar-background);
@@ -92,7 +100,7 @@
     }
 
     .aside-buttons a {
-      font-size: 28px;
+      font-size: 22px;
     }
   }
 

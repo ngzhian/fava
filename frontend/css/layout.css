@@ -64,6 +64,10 @@ article:has(> .fixed-fullsize-container) {
 }
 
 @media (width <= 767px) {
+  :root {
+    --mobile-button-size: 36px;
+  }
+
   article {
     padding: 1em;
   }
@@ -80,7 +84,8 @@ article:has(> .fixed-fullsize-container) {
   }
 
   header {
-    padding-left: 50px;
+    gap: 0.4em;
+    padding: 0.4em 0.5em;
   }
 }
 

@@ -694,6 +694,10 @@ msgstr ""
 msgid "Show keyboard shortcuts"
 msgstr ""
 
+#: frontend/src/sidebar/AsideWithButton.svelte:22
+msgid "Toggle navigation"
+msgstr ""
+
 #: frontend/src/sidebar/FilterForm.svelte:41
 msgid "Time"
 msgstr ""
