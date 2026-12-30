@@ -20,10 +20,15 @@
 </p>
 
 <style>
+  p {
+    padding-right: 2.5em;
+  }
+
   code {
     display: inline-block;
-    max-width: 80%;
+    max-width: 100%;
     padding: 2px 4px;
     vertical-align: top;
+    overflow-wrap: anywhere;
   }
 </style>
